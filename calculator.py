@@ -12,24 +12,28 @@ def divide(x, y):
         raise ValueError("Cannot divide by zero!")
     return x / y
 
+def power(x, y):
+    return x ** y
+
 def display_menu():
     print("\n--- Python Calculator ---")
     print("1. Addition (+)")
     print("2. Subtraction (-)")
     print("3. Multiplication (*)")
     print("4. Division (/)")
-    print("5. Exit")
+    print("5. Power (**)")
+    print("6. Exit")
 
 def main():
     while True:
         display_menu()
         choice = input("\nChoose an operation (1-5): ")
 
-        if choice == '5':
+        if choice == '6':
             print("Exiting calculator. Goodbye!")
             break
 
-        if choice in ('1', '2', '3', '4'):
+        if choice in ('1', '2', '3', '4', '5'):
             try:
                 num1 = float(input("Enter first number: "))
                 num2 = float(input("Enter second number: "))
@@ -45,11 +49,13 @@ def main():
                         print(f"\nResult: {num1} / {num2} = {divide(num1, num2)}")
                     except ValueError as e:
                         print(f"\nError: {e}")
+                elif choice == '5':
+                    print(f"\nResult: {num1} ** {num2} = {power(num1, num2)}")
 
             except ValueError:
                 print("\nError: Please enter a valid number.")
         else:
-            print("\nError: Invalid operation choice. Please choose between 1-5.")
+            print("\nError: Invalid operation choice. Please choose between 1-6.")
 
 if __name__ == "__main__":
     main()
